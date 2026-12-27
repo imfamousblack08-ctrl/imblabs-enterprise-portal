@@ -1,0 +1,1125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IMB Labs v5.0 \u2014 Enterprise Zero-Trust Agent Control Plane",
+    "description": "10-Stage Deterministic Governance Gateway, HITL Quorum Engine, and A8 Crash-Recovery Spine.",
+    "version": "5.0.0-ENTERPRISE"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Get Health",
+        "operationId": "get_health_v1_health_get",
+        "parameters": [
+          {
+            "name": "full_verify",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Full Verify"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Health V1 Health Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/milestones": {
+      "get": {
+        "summary": "Get Milestones",
+        "operationId": "get_milestones_v1_milestones_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Milestones V1 Milestones Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/milestones/view": {
+      "get": {
+        "summary": "Get Milestones View",
+        "operationId": "get_milestones_view_v1_milestones_view_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tokens/mint": {
+      "post": {
+        "summary": "Mint Token",
+        "operationId": "mint_token_v1_tokens_mint_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MintTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Mint Token V1 Tokens Mint Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/intercept": {
+      "post": {
+        "summary": "Intercept Action",
+        "operationId": "intercept_action_v1_intercept_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterceptActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Intercept Action V1 Intercept Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/quorum/settle": {
+      "post": {
+        "summary": "Settle Quorum",
+        "operationId": "settle_quorum_v1_quorum_settle_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuorumSettleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Settle Quorum V1 Quorum Settle Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/a8/dispatch": {
+      "post": {
+        "summary": "Dispatch A8",
+        "operationId": "dispatch_a8_v1_a8_dispatch_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/A8DispatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Dispatch A8 V1 A8 Dispatch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/a8/reconcile": {
+      "post": {
+        "summary": "Reconcile A8",
+        "operationId": "reconcile_a8_v1_a8_reconcile_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/A8ReconcileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Reconcile A8 V1 A8 Reconcile Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bitemporal/correct": {
+      "post": {
+        "summary": "Bitemporal Correct",
+        "operationId": "bitemporal_correct_v1_bitemporal_correct_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BiTemporalCorrectionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Bitemporal Correct V1 Bitemporal Correct Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ledger/recent": {
+      "get": {
+        "summary": "Get Recent Ledger",
+        "operationId": "get_recent_ledger_v1_ledger_recent_get",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "TENANT_DEFAULT",
+              "title": "Tenant Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Recent Ledger V1 Ledger Recent Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/console/command": {
+      "post": {
+        "summary": "Post Console Command",
+        "operationId": "post_console_command_v1_console_command_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "X-IMBLabs-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Imblabs-Admin-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsoleCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Post Console Command V1 Console Command Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mcp": {
+      "post": {
+        "summary": "Mcp Jsonrpc Endpoint",
+        "operationId": "mcp_jsonrpc_endpoint_v1_mcp_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Rpc Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mcp Jsonrpc Endpoint V1 Mcp Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "A8DispatchRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          },
+          "action_id": {
+            "type": "string",
+            "title": "Action Id",
+            "description": "Unique A8 action identifier"
+          },
+          "entity_lock_key": {
+            "type": "string",
+            "title": "Entity Lock Key",
+            "description": "Target resource lock key (e.g., ZENDESK_TICKET_4410)"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name",
+            "description": "External provider tool name"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "approver_id": {
+            "type": "string",
+            "title": "Approver Id",
+            "description": "Principal authorizing the one-time dispatch"
+          },
+          "provider_webhook_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Webhook Url",
+            "description": "Optional live HTTP webhook URL"
+          },
+          "simulated_http_status": {
+            "type": "integer",
+            "title": "Simulated Http Status",
+            "description": "Fallback status when provider_webhook_url is omitted",
+            "default": 200
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "entity_lock_key",
+          "tool_name",
+          "approver_id"
+        ],
+        "title": "A8DispatchRequest"
+      },
+      "A8ReconcileRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          },
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "reconciler_id": {
+            "type": "string",
+            "title": "Reconciler Id",
+            "description": "Active tenant admin distinct from approver_id"
+          },
+          "assessment": {
+            "type": "string",
+            "pattern": "^(effect_observed|no_effect_seen)$",
+            "title": "Assessment"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "reconciler_id",
+          "assessment",
+          "notes"
+        ],
+        "title": "A8ReconcileRequest"
+      },
+      "BiTemporalCorrectionRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          },
+          "entity_key": {
+            "type": "string",
+            "title": "Entity Key"
+          },
+          "correction_id": {
+            "type": "string",
+            "title": "Correction Id"
+          },
+          "corrected_payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Corrected Payload"
+          },
+          "backdated_valid_from_utc": {
+            "type": "string",
+            "title": "Backdated Valid From Utc"
+          },
+          "backdated_valid_until_utc": {
+            "type": "string",
+            "title": "Backdated Valid Until Utc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_key",
+          "correction_id",
+          "corrected_payload",
+          "backdated_valid_from_utc",
+          "backdated_valid_until_utc"
+        ],
+        "title": "BiTemporalCorrectionRequest"
+      },
+      "ConsoleCommandRequest": {
+        "properties": {
+          "command": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Command"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          }
+        },
+        "type": "object",
+        "required": [
+          "command"
+        ],
+        "title": "ConsoleCommandRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InterceptActionRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Unique idempotency request_id (Fixes R3)"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id",
+            "default": "SESSION_DEFAULT"
+          },
+          "entity_key": {
+            "type": "string",
+            "title": "Entity Key",
+            "default": "DEFAULT_ENTITY"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent",
+            "description": "Human-readable declaration of intent"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name",
+            "description": "Target tool identifier"
+          },
+          "args": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Args",
+            "description": "Tool invocation arguments"
+          },
+          "ajwt_token": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Ajwt Token",
+            "description": "Signed AJWTTokenV2Enterprise dictionary"
+          },
+          "parent_token": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Token"
+          },
+          "expected_model_digest": {
+            "type": "string",
+            "title": "Expected Model Digest",
+            "default": "sha256:gemini-2.5-pro-ver-2026-11"
+          },
+          "expected_agent_checksum": {
+            "type": "string",
+            "title": "Expected Agent Checksum"
+          },
+          "valid_from_utc": {
+            "type": "string",
+            "title": "Valid From Utc",
+            "default": "2026-11-08T00:00:00Z"
+          },
+          "valid_until_utc": {
+            "type": "string",
+            "title": "Valid Until Utc",
+            "default": "2026-12-31T23:59:59Z"
+          },
+          "watcher_healthy": {
+            "type": "boolean",
+            "title": "Watcher Healthy",
+            "description": "Stage 1 Watchdog telemetry status",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "intent",
+          "tool_name",
+          "ajwt_token",
+          "expected_agent_checksum"
+        ],
+        "title": "InterceptActionRequest"
+      },
+      "MintTokenRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "description": "Stage 0 Tenant RLS identifier",
+            "default": "TENANT_DEFAULT"
+          },
+          "sub": {
+            "type": "string",
+            "title": "Sub",
+            "description": "Agent principal identifier"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scopes",
+            "description": "Allowed tool scopes"
+          },
+          "max_notional_usd": {
+            "type": "string",
+            "title": "Max Notional Usd",
+            "description": "Single-call cap in USD (string)",
+            "default": "50000.00"
+          },
+          "session_cap_usd": {
+            "type": "string",
+            "title": "Session Cap Usd",
+            "description": "Cumulative session cap in USD (string)",
+            "default": "100000.00"
+          },
+          "enclave": {
+            "type": "string",
+            "title": "Enclave",
+            "description": "Execution enclave profile",
+            "default": "CONFIDENTIAL_H100_SEV_SNP"
+          },
+          "model_digest": {
+            "type": "string",
+            "title": "Model Digest",
+            "default": "sha256:gemini-2.5-pro-ver-2026-11"
+          },
+          "agent_checksum": {
+            "type": "string",
+            "title": "Agent Checksum",
+            "description": "RFC 8785 SHA-256 checksum over prompt, tools, and config"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name",
+            "description": "Bound target tool name"
+          },
+          "tool_args": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tool Args",
+            "description": "Bound target tool arguments"
+          },
+          "ttl_ms": {
+            "type": "integer",
+            "maximum": 3600000.0,
+            "minimum": 1000.0,
+            "title": "Ttl Ms",
+            "default": 60000
+          },
+          "parent_token": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Token",
+            "description": "Optional parent A-JWT v2 for subagent attenuation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sub",
+          "scopes",
+          "agent_checksum",
+          "tool_name"
+        ],
+        "title": "MintTokenRequest"
+      },
+      "QuorumSettleRequest": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "TENANT_DEFAULT"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Target PENDING_QUORUM request_id"
+          },
+          "approver_id": {
+            "type": "string",
+            "title": "Approver Id",
+            "description": "Reviewing human principal (must differ from requester_agent_id)"
+          },
+          "decision": {
+            "type": "string",
+            "pattern": "^(APPROVE|REJECT)$",
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "approver_id",
+          "decision"
+        ],
+        "title": "QuorumSettleRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
